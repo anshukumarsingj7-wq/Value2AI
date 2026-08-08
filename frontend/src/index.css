@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #16A34A;
+    --primary-hover: #15803D;
+    --secondary: #0F172A;
+    --accent: #FACC15;
+    --bg-main: #F8FAFC;
+    --card-bg: #FFFFFF;
+  }
+  
+  body {
+    background-color: var(--bg-main);
+    color: #0F172A;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Utilities & Animations */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark-glass-panel {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #16A34A 0%, #059669 50%, #0F172A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-hero-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.12) 0%, rgba(248, 250, 252, 0) 70%);
+}
+
+.badge-glow {
+  box-shadow: 0 0 15px rgba(22, 163, 74, 0.3);
+}
+
+/* Scan pulse animation for AI image uploader */
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0.8; }
+  50% { top: 95%; opacity: 1; }
+  100% { top: 0%; opacity: 0.8; }
+}
+
+.animate-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #16A34A, #FACC15, #16A34A, transparent);
+  box-shadow: 0 0 12px #16A34A;
+  animation: scan-line 2.5s ease-in-out infinite;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Leaflet Map standard fixes */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  z-index: 10;
+}

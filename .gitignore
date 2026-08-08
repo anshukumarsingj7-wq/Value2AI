@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+npm_cache/
+frontend/node_modules/
+frontend/npm_cache/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment & OS
+.DS_Store
+*.log
+.env
